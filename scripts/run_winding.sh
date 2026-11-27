@@ -6,7 +6,8 @@
 #        --venvs VENVS --vcb VCB [--device cuda|cpu] [--no-maps | --maps-only]
 #
 # INPUTS: scripts/get_inputs.py output (segments/, umbilicus.json, models/). CT_ROOT: scripts/fetch_ct.py output.
-# Same chain flags as the stored runs: --segments (4 organiser meshes) --umbilicus --ct-cut --ct-cut-px. The render
+# Same chain flags as the stored runs: --segments (4 organiser meshes) --umbilicus --ct-cut --ct-cut-px. An empty or
+# missing INPUTS/segments drops --segments: the layer order then comes from the umbilicus alone. The render
 # config is tools/gpchain/render_config.json with only render.image_id set to the VCB render build's id.
 set -euo pipefail
 TREE=$(cd "$(dirname "$0")/.." && pwd)
@@ -37,10 +38,11 @@ c = json.load(open(src))
 c['render']['image_id'] = open(idf).read().strip()[7:19]       # the 12 hex digits render_image_ok compares
 json.dump(c, open(dst, 'w'), indent=1)
 EOF
-segs=(); for s in $(ls "$inputs/segments" | sort); do segs+=("$inputs/segments/$s"); done
+segs=(); if [ -d "$inputs/segments" ]; then for s in $(ls "$inputs/segments" | sort); do segs+=("$inputs/segments/$s"); done; fi
+segargs=(); [ ${#segs[@]} -eq 0 ] || segargs=(--segments "${segs[@]}")   # no segments: the umbilicus alone
 t0=$(date +%s)
 if [ -n "$chain" ]; then
-  "$venvs/w2401/bin/python" -I "$TREE/tools/gpchain/chain.py" "$fit" "$out" --render "$ct" --segments "${segs[@]}" \
+  "$venvs/w2401/bin/python" -I "$TREE/tools/gpchain/chain.py" "$fit" "$out" --render "$ct" ${segargs[@]+"${segargs[@]}"} \
     --umbilicus "$inputs/umbilicus.json" --ct-cut --ct-cut-px --render-config "$out.render_config.json"
 fi
 t1=$(date +%s)

@@ -39,10 +39,10 @@ c['render']['image_id'] = open(idf).read().strip()[7:19]       # the 12 hex digi
 json.dump(c, open(dst, 'w'), indent=1)
 EOF
 segs=(); if [ -d "$inputs/segments" ]; then for s in $(ls "$inputs/segments" | sort); do segs+=("$inputs/segments/$s"); done; fi
-segargs=(); [ ${#segs[@]} -eq 0 ] || segargs=(--segments "${segs[@]}")   # no segments: the umbilicus alone
+[ ${#segs[@]} -eq 0 ] || segs=(--segments "${segs[@]}")   # segments/ may be empty: then no --segments
 t0=$(date +%s)
 if [ -n "$chain" ]; then
-  "$venvs/w2401/bin/python" -I "$TREE/tools/gpchain/chain.py" "$fit" "$out" --render "$ct" ${segargs[@]+"${segargs[@]}"} \
+  "$venvs/w2401/bin/python" -I "$TREE/tools/gpchain/chain.py" "$fit" "$out" --render "$ct" ${segs[@]+"${segs[@]}"} \
     --umbilicus "$inputs/umbilicus.json" --ct-cut --ct-cut-px --render-config "$out.render_config.json"
 fi
 t1=$(date +%s)

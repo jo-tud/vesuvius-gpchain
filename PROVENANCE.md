@@ -24,7 +24,7 @@ the stored F-626 run for every file the chain and the ink step use.
 | `scripts/make_folder.py` | the `images` step of the stored band runs | rewritten as one script |
 | `scripts/build_villa.sh`, `scripts/get_inputs.py`, `scripts/run_winding.sh` | new | new |
 | `inputs/manifest.json` | sha256 of every input file (the fit's 120 windings, 4 segments, umbilicus, models, CT source) | new |
-| `tools/snapmesh/src/snapmesh/io.py`, `damp.py`, `limit.py` | `tools/snapmesh/src/snapmesh/` at commit `330572c6` (`io.py` and `limit.py` also equal the commit `471783a7` of the F-825 run; `damp.py` there lacks only the `TopologyGuardError` class, which L1 does not use) | identical |
+| `tools/snapmesh/src/snapmesh/io.py`, `damp.py`, `limit.py` | `tools/snapmesh/src/snapmesh/` at commit `330572c6` (`io.py` and `limit.py` also equal the commit `471783a7` of the F-825 run; `damp.py` there lacks the `TopologyGuardError` class and raises `ValueError` in its place, in `convert`, which L1 does not call) | identical |
 | `tools/snapmesh/src/snapmesh/__init__.py`, `tools/snapmesh/pyproject.toml` | the same paths | rewritten for the L1 subset: no CT reader (`core.py`, `cli.py` and the `inkcheck` dependency left out), one entry point `snapmesh-limit` |
 | `tools/snapmesh/tests/test_l1.py` | new | new |
 | `results/f610_dev_band_z11000-12000.json` | `experiments/2026-11-09-ves3574-gpchain-fullband/attempt4/results.json` | identical |
@@ -40,4 +40,4 @@ the stored F-626 run for every file the chain and the ink step use.
 
 Comments and result files keep internal task and finding ids (`VES-…`, `F-…`); they name our records and hold no
 paths. The F-ids in the result file names: F-610 dev band, F-623 first held-out read (fail), F-626 held-out band,
-F-637 fresh-clone repeat, F-622 column finder (fail).
+F-637 fresh-clone repeat, F-622 column finder (fail), F-822 L1 first test (inconclusive), F-825 L1 confirmation (pass).

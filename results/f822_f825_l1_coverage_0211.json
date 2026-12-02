@@ -1,5 +1,5 @@
 {
- "about": "On-sheet coverage of the L1 half-snap (tools/snapmesh) on PHerc. 0211, copied from the two results files of the measurements. Coverage = share of the reference mesh area (with CT data) within 2 voxels of the candidate mesh; 95 % bootstrap over 2 mm blocks. Full snap: Nieuwlaar pherc343-first-letters mesh/snap_meshes.py e8370f1, defaults, onto the m7 surface prediction. Human minutes saved: not measured.",
+ "about": "On-sheet coverage of the L1 half-snap (tools/snapmesh) on PHerc. 0211, copied from the two results files of the measurements. Coverage = share of the reference mesh area within 2 voxels of the candidate mesh (cells without CT data count as misses; here every cell had CT data); 95 % bootstrap over 2 mm blocks. Full snap: Nieuwlaar pherc343-first-letters mesh/snap_meshes.py e8370f1, defaults, onto the m7 surface prediction. Human minutes saved: not measured.",
  "scroll": "PHerc0211",
  "scan": "20250821151803",
  "voxel_um": 9.362,
@@ -8,6 +8,7 @@
   "verdict": "pass",
   "kind": "confirmation, one read",
   "reference": "PHerc0211-P737m01st3-grown, from the 0211 First Letters winner's published submission folder (archived, superseded mesh)",
+  "area": "the part of the reference inside the fit band z 7300-9600 (98 blocks); the full footprint is in L1_full_footprint",
   "L1": {
    "effect": 0.6435910121060529,
    "interval": [
@@ -31,6 +32,52 @@
    "draws": 2000,
    "seed": 4288
   },
+  "full_snap_without_L1": {
+   "effect": 0.739198766190513,
+   "interval": [
+    0.6972247670666724,
+    0.7777732507462165
+   ],
+   "baseline": 0.5148409900277712,
+   "baseline_interval": [
+    0.46432025001264504,
+    0.5608423448295817
+   ],
+   "paired_difference": 0.22435777616274177,
+   "paired_difference_interval": [
+    0.18895436076378824,
+    0.2607787513437975
+   ],
+   "bar": "paired 95% lower endpoint >0",
+   "footprint_mm2": 289.9474142410303,
+   "supported_mm2": 289.9474142410303,
+   "blocks": 98,
+   "draws": 2000,
+   "seed": 4288
+  },
+  "L1_full_footprint": {
+   "effect": 0.48953167683322313,
+   "interval": [
+    0.4239225370305955,
+    0.5502782639523336
+   ],
+   "baseline": 0.3916011386269034,
+   "baseline_interval": [
+    0.33465446700998114,
+    0.4474104301634999
+   ],
+   "paired_difference": 0.09793053820631975,
+   "paired_difference_interval": [
+    0.08002048130329008,
+    0.11675564943249012
+   ],
+   "bar": "paired 95% lower endpoint >0",
+   "footprint_mm2": 381.19606681242885,
+   "supported_mm2": 381.19606681242885,
+   "blocks": 120,
+   "draws": 2000,
+   "seed": 4288
+  },
   "refused_windings": [
    0,
    4,
@@ -42,7 +89,7 @@
  "f822": {
   "verdict": "inconclusive",
   "kind": "first test (explore); gain passed, the helped/hurt gate failed",
-  "reference": "the 0211 First Letters winner's prize-area mesh (v9)",
+  "reference": "the 0211 First Letters winner's published v9 mesh (it holds the prize area)",
   "L1": {
    "effect": 0.7599955966693299,
    "interval": [
@@ -72,14 +119,17 @@
    35,
    36
   ],
+  "changed_windings_note": "L1 was run only on the 4 windings under this reference, by design; the other 126 kept the input mesh",
   "gate": {
-   "covariate": "ct_window_share",
+   "question": "does any of 6 saved measures (either direction, 12 tries) predict where the full snap helps and where it hurts?",
+   "best_covariate": "ct_window_share",
+   "best_direction": "increasing",
    "auc": 0.6192986038358682,
    "ci95": [
     0.5712717676225716,
     0.6663522685388122
    ],
-   "bar": "lower end of the 95 % interval >= 0.60",
+   "bar": "lower end of the 95 % interval > 0.60",
    "verdict": "FAIL"
   },
   "human_minutes_saved": null

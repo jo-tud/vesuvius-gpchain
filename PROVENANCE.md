@@ -24,12 +24,17 @@ the stored F-626 run for every file the chain and the ink step use.
 | `scripts/make_folder.py` | the `images` step of the stored band runs | rewritten as one script |
 | `scripts/build_villa.sh`, `scripts/get_inputs.py`, `scripts/run_winding.sh` | new | new |
 | `inputs/manifest.json` | sha256 of every input file (the fit's 120 windings, 4 segments, umbilicus, models, CT source) | new |
+| `tools/snapmesh/src/snapmesh/io.py`, `damp.py`, `limit.py` | `tools/snapmesh/src/snapmesh/` at commit `330572c6` (`io.py` and `limit.py` also equal the commit `471783a7` of the F-825 run; `damp.py` there lacks only the `TopologyGuardError` class, which L1 does not use) | identical |
+| `tools/snapmesh/src/snapmesh/__init__.py`, `tools/snapmesh/pyproject.toml` | the same paths | rewritten for the L1 subset: no CT reader (`core.py`, `cli.py` and the `inkcheck` dependency left out), one entry point `snapmesh-limit` |
+| `tools/snapmesh/tests/test_l1.py` | new | new |
 | `results/f610_dev_band_z11000-12000.json` | `experiments/2026-11-09-ves3574-gpchain-fullband/attempt4/results.json` | identical |
 | `results/f623_fail_first_heldout_read_z12000-13000.json` | `experiments/2026-11-10-ves3833-gpchain-heldout/results.json` | identical |
 | `results/f626_heldout_band_z13000-14000.json` | `experiments/2026-11-11-ves3868-rim-band/results.json` | identical |
 | `results/f637_fresh_clone_repeat_6_windings.json` | `experiments/2026-11-13-ves3938-gpchain-repeat/results.json` | identical |
 | `results/f622_fail_column_finder.json` | `experiments/2026-11-10-ves3775-gen19-heldout/attempt4/results.json` | one host path prefix → `<data>/` |
 | `results/f644_outside_path_check_3_windings.json` | `experiments/2026-11-13-ves3952-gpchain-release/results.json` (comparator v4, after the R9 fixes of VES-3999, VES-4001 and VES-4003) | the run folder path → `NEW` |
+| `results/f822_f825_l1_coverage_0211.json` | numbers copied from `experiments/2026-11-26-ves5454-no-fold-limiter/results.json` (F-822) and `experiments/2026-11-26-ves5478-p737-confirmation/results.json` (F-825) by `experiments/2026-12-02-ves5680-gpchain-l1/make_results_0211.py` | new (a subset, nothing recomputed) |
+| `results/l1_public_check_paris4_w011.json` | written by `experiments/2026-12-02-ves5680-gpchain-l1/run.py` (fresh clone of this tree, public input) | new |
 | `figure.png`, `results/figure_w037_column_01.json` | made by `experiments/2026-11-13-ves4053-gpchain-fixes/make_figure.py` (the VES-3952 script plus a held-back mask near internal test pages: 5 vx from a page vertex or a 16-layer render slab within 3 vx (half a sheet thickness) of a page surface, dilated 3 px; 2.0 % of the piece; VES-4094, VES-4106) from the stored F-626 outputs (it reads our internal store, so it is not in this tree) | new |
 
 Comments and result files keep internal task and finding ids (`VES-…`, `F-…`); they name our records and hold no

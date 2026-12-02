@@ -1,0 +1,87 @@
+{
+ "about": "On-sheet coverage of the L1 half-snap (tools/snapmesh) on PHerc. 0211, copied from the two results files of the measurements. Coverage = share of the reference mesh area (with CT data) within 2 voxels of the candidate mesh; 95 % bootstrap over 2 mm blocks. Full snap: Nieuwlaar pherc343-first-letters mesh/snap_meshes.py e8370f1, defaults, onto the m7 surface prediction. Human minutes saved: not measured.",
+ "scroll": "PHerc0211",
+ "scan": "20250821151803",
+ "voxel_um": 9.362,
+ "fit": "spiral fit (villa spiral-fitting) by the repository author, 130 windings, z 7300-9600 (level-0 voxels)",
+ "f825": {
+  "verdict": "pass",
+  "kind": "confirmation, one read",
+  "reference": "PHerc0211-P737m01st3-grown, from the 0211 First Letters winner's published submission folder (archived, superseded mesh)",
+  "L1": {
+   "effect": 0.6435910121060529,
+   "interval": [
+    0.5988503671049027,
+    0.6858907334785805
+   ],
+   "baseline": 0.5148409900277712,
+   "baseline_interval": [
+    0.46432025001264504,
+    0.5608423448295817
+   ],
+   "paired_difference": 0.12875002207828168,
+   "paired_difference_interval": [
+    0.10783622029068302,
+    0.14917752338126922
+   ],
+   "bar": "paired 95% lower endpoint >0",
+   "footprint_mm2": 289.9474142410303,
+   "supported_mm2": 289.9474142410303,
+   "blocks": 98,
+   "draws": 2000,
+   "seed": 4288
+  },
+  "refused_windings": [
+   0,
+   4,
+   5
+  ],
+  "full_snap_flipped_triangles": 488,
+  "human_minutes_saved": null
+ },
+ "f822": {
+  "verdict": "inconclusive",
+  "kind": "first test (explore); gain passed, the helped/hurt gate failed",
+  "reference": "the 0211 First Letters winner's prize-area mesh (v9)",
+  "L1": {
+   "effect": 0.7599955966693299,
+   "interval": [
+    0.7370638557979718,
+    0.7819676917673732
+   ],
+   "baseline": 0.7251110112696821,
+   "baseline_interval": [
+    0.7026263314600764,
+    0.7457506012630312
+   ],
+   "paired_difference": 0.03488458539964778,
+   "paired_difference_interval": [
+    0.02042822860447328,
+    0.04961330788364701
+   ],
+   "bar": "paired 95% lower endpoint >0",
+   "footprint_mm2": 784.0089724763203,
+   "supported_mm2": 784.0089724763203,
+   "blocks": 225,
+   "draws": 2000,
+   "seed": 4288
+  },
+  "changed_windings": [
+   33,
+   34,
+   35,
+   36
+  ],
+  "gate": {
+   "covariate": "ct_window_share",
+   "auc": 0.6192986038358682,
+   "ci95": [
+    0.5712717676225716,
+    0.6663522685388122
+   ],
+   "bar": "lower end of the 95 % interval >= 0.60",
+   "verdict": "FAIL"
+  },
+  "human_minutes_saved": null
+ }
+}

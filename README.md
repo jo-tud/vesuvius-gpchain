@@ -105,6 +105,36 @@ used, but its `--orient measure` needs code that is not in this tree.
 | ink map | 27-130 s of GPU per piece |
 | 120-winding band (208 pieces) | 8.8 GPU-h for the maps; the CPU stages ≈ 1 h |
 
+## Optional stage: L1, a half snap that flips no triangle (`tools/snapmesh`)
+
+L1 is not part of the chain above: `run_winding.sh` does not call it and none of the numbers above use it. It takes a winding mesh and a full snap of that same mesh (the same tifxyz grid and scale, moved by a snap tool onto a surface prediction) and writes a mesh whose nodes move half way from the input to the snap. Where a triangle would flip (its normal turns by 90° or more against the input mesh), the 3 × 3 nodes around it move less, in fixed steps from 0.5 down to 0, until no triangle flips. L1 reads no CT, needs no GPU and asks for 0 human minutes.
+
+L1 refuses (exit code 2; the output and its `limiter.json` stay on disk) when a triangle still flips, when a node gains or loses validity, or when it had to limit more than 1 % of the valid nodes. Then keep the input mesh.
+
+```bash
+# L1 alone needs only the w2401 environment (numpy, scipy, tifffile), the same one scripts/make_venvs.sh makes
+uv venv --python 3.14.5 venvs/w2401
+uv pip sync --python venvs/w2401/bin/python --require-hashes env/requirements-w2401.txt
+venvs/w2401/bin/python -m pytest tools/snapmesh/tests tools/gpchain/tests -q        # all tests of this tree
+PYTHONPATH=tools/snapmesh/src venvs/w2401/bin/python -m snapmesh.limit EXPORT.tifxyz SNAP.tifxyz OUT.tifxyz
+```
+
+`OUT.tifxyz` opens in VC3D like the input. Next to `x/y/z.tif` it holds `snap_fraction.tif` (how far each node moved, 0 to 0.5), `limited.tif` (1 = less than half), `snap_missing.tif` (1 = the snap has no position there; the node keeps its input position), `displacement.tif` (voxels) and `limiter.json` (the counts behind the refusal rules).
+
+**The full snap is an input.** The measurements below made it with Erwin Nieuwlaar's `mesh/snap_meshes.py` (https://github.com/Nieuwlaar/pherc343-first-letters, commit `e8370f1`, MIT) with its defaults (`--max-off 15 --jump 6 --sigma 1 --level 0`) onto the scroll's m7 surface prediction from the public bucket. Another snap tool works if it keeps the grid and the scale of the input mesh.
+
+**How it differs from villa #2712.** The open villa pull request #2712 (`spiral-fitting/snap_to_surface.py`, not merged) moves all windings of a fit onto the surface prediction together, with at most one winding per sheet; L1 does not snap and does not look at other windings: it limits a snap that already exists, one winding at a time, by a local triangle-flip check only.
+
+| number | baseline | data | kind | file |
+|---|---|---|---|---|
+| on-sheet coverage **0.644** [0.599, 0.686] with L1, paired gain **+0.129** [0.108, 0.149] | no snap: 0.515 [0.464, 0.561] | PHerc. 0211 (scan `20250821151803`, 9.362 µm), a spiral fit (villa `spiral-fitting`) by the author of this repository, all 130 windings in z 7300-9600; reference: one mesh of the 0211 First Letters winner's published submission folder (`PHerc0211-P737m01st3-grown`, an archived, superseded mesh), 290 mm², 98 blocks | one read, pass (bar: lower end of the paired interval > 0) | `f822_f825_l1_coverage_0211.json` (`f825`) |
+| paired gain **+0.035** [0.020, 0.050]; only 4 of 130 windings changed | no snap: 0.725 [0.703, 0.746] | same scroll and fit; reference: the winner's prize-area mesh (v9), 784 mm², 225 blocks | first test, **inconclusive**: the gain passed, but a rule meant to predict where the snap helps failed (AUC 0.619 [0.571, 0.666], bar 0.60 on the lower end), and the gain needed a second place | `f822_f825_l1_coverage_0211.json` (`f822`) |
+| L1 from a fresh clone of this tree vs the source it was copied from: __C2_RESULT__ | __C2_CONTROL__ | PHerc. Paris 4 `w011_spliced` of the example fit, snapped by `snap_meshes.py` onto the public m7 prediction of scan `20260411134726` | software check, not a quality measure | `l1_public_check_paris4_w011.json` |
+
+On-sheet coverage = the share of the reference mesh's area (where the CT has data) that lies within 2 voxels of the candidate mesh; intervals are 95 % bootstrap intervals over 2 mm blocks (2000 draws). Out of 130 windings in the first row, L1 refused 3 and they kept their input mesh; the full snap without L1 had 488 flipped triangles.
+
+**Not tested:** another scroll, whether each winding still lies on its own sheet (winding identity), crossings between windings, ink maps or letters after L1, and human minutes saved. No ink or reading claim is made for L1.
+
 ## Known limits and named fails
 
 - **Paris 4 only, one resolution, our own fit.** Not tested on another scroll, another scan or another fit method.

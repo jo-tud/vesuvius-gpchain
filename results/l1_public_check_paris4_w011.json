@@ -1,0 +1,132 @@
+{
+ "about": "L1 (tools/snapmesh) from a fresh clone of this tree vs the source it was copied from, on one public input. A software check, not a quality measure.",
+ "input": {
+  "export": {
+   "url": "https://github.com/jo-tud/vesuvius-gpchain/releases/download/v0.1/gpchain-fit-T-B-s2-z13000-14000.tar.gz",
+   "archive_sha256": "95506fb01ca7bd265f29828ca31dfb6a612db53556a9fe802bbf261fe9d63e85",
+   "winding": "w011_spliced",
+   "files_sha256": {
+    "meta.json": "c6e26526c1b2e960c3507f0679b765db200610322ba1327198b7a46384169d1f",
+    "x.tif": "8dd4fd4c6a65a126e3889009fcec4fb7bb076ba76136f16b3c05b1c8eec90c0a",
+    "y.tif": "fd05474527857c94f18783c0f8efca500fcda1d342df3c2a76b3a9a89b464579",
+    "z.tif": "8d1f7597121d70e9078296333ea46177114eaa8b2b22202d99989750f3913f07"
+   }
+  },
+  "m7": {
+   "url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413222639-surface-m7-L2-th0.2.zarr",
+   "level": 0,
+   "chunk": [
+    192,
+    192,
+    192
+   ],
+   "shape": [
+    18946,
+    8174,
+    8174
+   ],
+   "chunks_requested": 46,
+   "chunks_present": 46,
+   "chunks_absent": 0,
+   "bytes": 14587256
+  },
+  "snap": {
+   "tool": "Nieuwlaar/pherc343-first-letters mesh/snap_meshes.py",
+   "commit": "e8370f1f88a211166056df62ea6fcfffe4a1063e",
+   "script_sha256": "253e48b31072be8c95b890715b80e90e4efbb34b5b0687a63b7d4a0a7a87857d",
+   "args": [
+    "--max-off",
+    "15",
+    "--jump",
+    "6",
+    "--sigma",
+    "1",
+    "--level",
+    "0",
+    "--procs",
+    "1"
+   ],
+   "seconds": 0.6,
+   "report": {
+    "winding": "w011_spliced",
+    "n_valid": "2761",
+    "frac_with_sheet": "0.919",
+    "frac_snapped": "1.000",
+    "median_abs_off": "5.33",
+    "p90_abs_off": "10.65",
+    "frac_rejected": "0.122",
+    "frac_already_on": "0.172"
+   },
+   "files_sha256": {
+    "x.tif": "3c769d47448e651b6640d9dc09f41282b0f2f6683c2e3322c6ab0df898ece6b4",
+    "y.tif": "1027b9f704df3a37b922243b81bd82006bd22dc71b49f596e498559b77ba4adc",
+    "z.tif": "13a9ffe31778206013d04af1ee1ae3b06cadff5f6e5c52424cff18a2cfd06a2e",
+    "meta.json": "76ae0d577f507e12072f946a55d3212003129fe390ee5ac2b09c02abdfa8f426"
+   }
+  }
+ },
+ "check": {
+  "verdict": "PASS",
+  "bar": "9 of 9 files byte-equal, equal exit codes; control differs in >= 1 file",
+  "files_equal": 9,
+  "files": 9,
+  "exit_code_gpchain": 0,
+  "exit_code_master": 0,
+  "interpreter": "fresh clone venvs/w2401 (CPython 3.14.5) for both",
+  "control": {
+   "node_yx": [
+    33,
+    24
+   ],
+   "dx_vox": 0.01,
+   "exit_code": 0,
+   "files_differing": 3
+  },
+  "sha256_gpchain": {
+   "x.tif": "0e912b5a9d1afe6e1b5b600210272d490fe3aba932d34aa311136cd472a341ac",
+   "y.tif": "bc6672a9b6d8a336ab6c934413fc3efd75b40eb62eeea9e506050f7a1e8bd26f",
+   "z.tif": "129a3033ed86bd0171a7eff4064aa4fa407055b3407eb19844bb6c1180fb43e9",
+   "meta.json": "48fe2565f0b83e1b6829c26a17a35cf1676537100633ab910aa01c1f04d75160",
+   "limiter.json": "755884c2e79cf7432c892460f1c584c777ebdf6f5deb092d441bcd9175cdf5ea",
+   "snap_fraction.tif": "7e4adf8ede2404ed9b8eb8276feb284d2b0bba85d2d75427ccdf9d4e4a17ca94",
+   "limited.tif": "8de9f5fdfdc2870e0efb1e8130d2f95a7fde25bad11346ae14e1a1cacda56271",
+   "snap_missing.tif": "8de9f5fdfdc2870e0efb1e8130d2f95a7fde25bad11346ae14e1a1cacda56271",
+   "displacement.tif": "85ad34e66583953c560c680a196ba9e0a9211ef843c1e8cec4e5a164f69e60ab"
+  },
+  "sha256_master": {
+   "x.tif": "0e912b5a9d1afe6e1b5b600210272d490fe3aba932d34aa311136cd472a341ac",
+   "y.tif": "bc6672a9b6d8a336ab6c934413fc3efd75b40eb62eeea9e506050f7a1e8bd26f",
+   "z.tif": "129a3033ed86bd0171a7eff4064aa4fa407055b3407eb19844bb6c1180fb43e9",
+   "meta.json": "48fe2565f0b83e1b6829c26a17a35cf1676537100633ab910aa01c1f04d75160",
+   "limiter.json": "755884c2e79cf7432c892460f1c584c777ebdf6f5deb092d441bcd9175cdf5ea",
+   "snap_fraction.tif": "7e4adf8ede2404ed9b8eb8276feb284d2b0bba85d2d75427ccdf9d4e4a17ca94",
+   "limited.tif": "8de9f5fdfdc2870e0efb1e8130d2f95a7fde25bad11346ae14e1a1cacda56271",
+   "snap_missing.tif": "8de9f5fdfdc2870e0efb1e8130d2f95a7fde25bad11346ae14e1a1cacda56271",
+   "displacement.tif": "85ad34e66583953c560c680a196ba9e0a9211ef843c1e8cec4e5a164f69e60ab"
+  },
+  "l1_report": {
+   "criteria": {
+    "A1": "PASS",
+    "A2": "PASS",
+    "A3": "PASS"
+   },
+   "reason": "clear",
+   "valid_nodes": 2761,
+   "triangles": 5308,
+   "reversed_or_collapsed": 0,
+   "limited_nodes": 0,
+   "limited_share": 0.0,
+   "missing_snap_nodes": 0,
+   "displacement_vox_median_p95_max": [
+    2.6652196792897374,
+    5.903042785330503,
+    7.1268206662732405
+   ],
+   "scale_preserved": true
+  }
+ },
+ "tests": {
+  "command": "venvs/w2401/bin/python -m pytest tools/snapmesh/tests tools/gpchain/tests -q",
+  "summary": "87 passed in 2.92s"
+ }
+}

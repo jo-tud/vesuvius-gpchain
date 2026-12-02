@@ -123,7 +123,7 @@ PYTHONPATH=tools/snapmesh/src venvs/w2401/bin/python -m snapmesh.limit EXPORT.ti
 
 **The full snap is an input.** The measurements below made it with Erwin Nieuwlaar's `mesh/snap_meshes.py` (https://github.com/Nieuwlaar/pherc343-first-letters, commit `e8370f1`, MIT) with its defaults (`--max-off 15 --jump 6 --sigma 1 --level 0`) onto the scroll's m7 surface prediction from the public bucket. Another snap tool works if it keeps the grid and the scale of the input mesh.
 
-**How it differs from villa #2712.** The open villa pull request #2712 (`spiral-fitting/snap_to_surface.py`, not merged) moves all windings of a fit onto the surface prediction together, with at most one winding per sheet; L1 does not snap and does not look at other windings: it limits a snap that already exists, one winding at a time, by a local triangle-flip check only.
+**How it differs from villa #2712.** The open draft villa pull request #2712 (`spiral-fitting/snap_to_surface.py`, not merged; head `76c847c7` on 2026-12-02) moves all windings of a fit onto the surface prediction together, with at most one winding per sheet; L1 does not snap and does not look at other windings: it limits a snap that already exists, one winding at a time, by a local triangle-flip check only.
 
 | number | baseline | data | kind | file |
 |---|---|---|---|---|

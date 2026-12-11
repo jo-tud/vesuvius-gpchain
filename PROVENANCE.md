@@ -16,9 +16,9 @@ the stored F-626 run for every file the chain and the ink step use.
 | `build/vc3d-47111d1a/apt-install.sh` | `docker/apt-install.sh` | identical except comment line 7 (our host name replaced by "our build host") |
 | `build/villa-6bbe6e21/Dockerfile` | `tools/docker/villa-ink-6bbe6e2/Dockerfile` at commit `92fba3b9` (built the flattening binaries of the stored runs) | the `base` and `vcbuild` stages unchanged; its Python, lasagna and model stages left out; a `tools` stage copies the built programs and villa's `LICENSE` |
 | `env/requirements-cpu.txt`, `env/requirements-gpu.txt` | `experiments/2026-10-17-9um-power-map/runtime/` | identical |
-| `env/requirements-w2401.txt` | `experiments/2026-11-08-ves3560-venv-rebuild/` | identical |
+| `env/requirements-w2401.txt` | `experiments/2026-11-08-ves3560-venv-rebuild/` | identical, except vc-delta3d 0.2.0 → 0.3.2 (13 PyPI hashes), for the copy fallback of `scripts/fetch_ct.py` |
 | `scripts/make_venvs.sh` | `docker/gpchain/venvs.sh` | same uv commands and pins; host folders instead of `/opt`; `cpu` optional |
-| `scripts/fetch_ct.py` | the fetch step of the stored runs (`touched()` with a 24-voxel pad, chunk download) | rewritten as one script; the hard-link store left out |
+| `scripts/fetch_ct.py` | the fetch step of the stored runs (`touched()` with a 24-voxel pad, chunk download) | rewritten as one script; the hard-link store left out; copy fallback added (reads the organisers' lossless vc-delta3d copy when the original answers 403/404, stops with an error when a listed copy shard is missing) |
 | `scripts/segments_to_l2.py` | the `to_level2` step that made the stored level-2 segment meshes | the same function; output byte-equal (checked on all 4 segments) |
 | `scripts/coverage.py` | the coverage rule of the stored band run (F-626) | rewritten as one script; on the stored outputs it gives 120 of 120, as stored |
 | `scripts/make_folder.py` | the `images` step of the stored band runs | rewritten as one script |

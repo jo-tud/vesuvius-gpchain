@@ -158,7 +158,7 @@ The 0211 fit, its L1 outputs and the scoring code are not in this tree: anyone c
 - **Legibility is not tested.** The chain makes ink maps; whether letters can be read on them is a separate question.
 - **The fit is an input.** It was made with villa `spiral-fitting` (`6bbe6e21`, no human winding input); the fit
   runs are not part of this tree.
-- **CT originals.** The CT step (`scripts/fetch_ct.py`) reads the uncompressed original `...-masked.zarr`. The organisers have said the uncompressed originals may be removed later, now that lossless copies exist; `fetch_ct.py` then stops with HTTP 404. Their lossless copy (`...-masked-fast-q1-c64-v0.3.2.vcd3d.zarr`) holds the same bytes (50 of 50 Paris 4 chunks checked), but this tree cannot read it yet.
+- **CT originals.** The CT step (`scripts/fetch_ct.py`) reads the uncompressed original `...-masked.zarr`. If that answers 403/404 (the organisers have said the uncompressed originals may be removed later, now that lossless copies exist), it reads their lossless vc-delta3d copy (`...-masked-fast-q1-c64-v0.3.2.vcd3d.zarr`) and writes the same local files; this needs vc-delta3d 0.3.2 (pinned in `env/requirements-w2401.txt`). The copies leave out empty shards, and the bucket listing is the only record of which shards exist: a copy shard that was deleted and also dropped from the listing reads as fill value 0.
 - **villa pins.** Two VC3D commits and the head of a closed, unmerged pull request (`VILLA.md`). Newer villa is not tested; the edge-band frame
   check depends on villa's half-cell no-data rim.
 - **The format check is not villa's.** `vesuvius.gp_submission` is code from a closed, unmerged community pull

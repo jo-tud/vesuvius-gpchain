@@ -1,0 +1,44 @@
+{
+ "about": "Row score after the L1 half-snap (tools/snapmesh) on PHerc. 0211, copied from the results file of the measurement. Row score = the text-row power of the Studio ink model map in a 24 x 12 mm window of the flattened winding (the same frozen reader, chart and mask in both arms). Arm A = my exported fit, arm B = the same windings after L1. The test asks whether B - A is larger on windows that hold text rows marked on the reference mesh than on windows without; it is not a letter count.",
+ "scroll": "PHerc0211",
+ "scan": "20250821151803",
+ "voxel_um": 9.362,
+ "fit": "spiral fit (villa spiral-fitting) by the repository author, z 7300-9600 (level-0 voxels)",
+ "reference": "PHerc0211-P737m01st3-grown, from the 0211 First Letters winner's published submission folder (archived, superseded mesh; its text rows as marked by its author)",
+ "ink_model": "Studio (vesuvius-studio-multiscroll-cpt, release studio-softloss-20261023, by Priyank Aranke)",
+ "primary": {
+  "kind": "one read; bar: lower end of the 95 % interval of the excess > 0",
+  "target_rows": 4,
+  "null_rows": 47,
+  "null_rows_where": "windows without text rows on other windings of the same fit",
+  "target_mean_change": 0.08862714995471063,
+  "null_mean_change": 0.043276702637180545,
+  "excess": 0.045350447317530095,
+  "interval": [
+   -0.133155458899644,
+   0.2134327039601055
+  ],
+  "interval_kind": "percentile bootstrap over rows (targets and nulls resampled separately)",
+  "draws": 2000,
+  "seed": 4288,
+  "baseline": 0.0,
+  "verdict": "did not decide (the interval includes 0)"
+ },
+ "pooled_with_8_earlier_target_rows": {
+  "target_rows": 12,
+  "excess": 0.08750492530771148,
+  "interval": [
+   -0.07003590092919876,
+   0.25416413042492764
+  ],
+  "verdict": "did not decide (the interval includes 0)"
+ },
+ "earlier_read_same_8_target_rows": {
+  "target_rows": 8,
+  "null_rows": 47,
+  "excess": 0.10858216430280214,
+  "interval": null,
+  "note": "an earlier read on the two other areas, no interval; the measurement above was its registered confirmation and did not confirm it"
+ },
+ "human_minutes_saved": null
+}

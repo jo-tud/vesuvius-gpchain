@@ -16,7 +16,7 @@ V=${1:?usage: make_venvs.sh VENVS [--cpu]}; shift
 kinds="gpu"; [ "${1:-}" = --cpu ] && kinds="cpu gpu"
 VILLA_COMMIT=47111d1a31381a5ff2c05046ed3e311b0dbeec64
 VILLA_LOCK_SHA=753447a32a0567d54c7fdcc38f37ca83146d0a82eee4720a6184ba6f782c7273
-PR_HEAD=ea48ce6ba32cbb854c292f42bc2ad3286fafc1b4                # villa PR #2401 head (closed 2026-11-24, not merged; fetched by hash)
+PR_HEAD=ea48ce6ba32cbb854c292f42bc2ad3286fafc1b4                # villa PR #2401 head (closed by the repository's time limit on 2026-11-29, not merged; continued as villa #2799; fetched by hash)
 [ "$(uv --version | cut -d' ' -f2)" = 0.11.16 ] || { echo "need uv 0.11.16 (pip install uv==0.11.16)" >&2; exit 2; }
 [ ! -e "$V/w2401" ] || { echo "$V/w2401 exists" >&2; exit 2; }
 mkdir -p "$V"; V=$(realpath "$V")

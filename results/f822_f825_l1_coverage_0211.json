@@ -88,7 +88,7 @@
  },
  "f822": {
   "verdict": "inconclusive",
-  "kind": "first test (explore); gain passed, the helped/hurt gate failed",
+  "kind": "second try (explore); the first try, a plain half snap, flipped 2 of 36,636 triangles and failed before scoring; gain passed, the helped/hurt gate failed",
   "reference": "the 0211 First Letters winner's published v9 mesh (it holds the prize area)",
   "L1": {
    "effect": 0.7599955966693299,

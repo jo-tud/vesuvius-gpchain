@@ -10,7 +10,7 @@ packages and do not contain them).
 |---|---|---|---|
 | VC3D tools `vc_tifxyz2obj`, `flatboi`, `vc_obj2tifxyz` | villa `volume-cartographer/` at `6bbe6e21` | **GPL-3.0 or later** (Copyright 2023 EduceLab; `volume-cartographer/LICENSE`, `NOTICE`) | built from source by `scripts/build_villa.sh`, called as separate programs; not shipped |
 | VC3D `vc_render_tifxyz` | villa `volume-cartographer/` at `47111d1a` | GPL-3.0 or later, as above | as above |
-| `vesuvius` Python package incl. `vesuvius.gp_submission` (the Grand Prize folder check) | villa `vesuvius/` at `47111d1a` and at the head `ea48ce6b` of pull request #2401 (a draft by phippsrtyler, closed by its author 2026-11-24, not merged) | MIT (villa root `LICENSE`, Copyright 2024 Vesuvius Challenge) | installed by `scripts/make_venvs.sh` from GitHub; not shipped |
+| `vesuvius` Python package incl. `vesuvius.gp_submission` (the Grand Prize folder check) | villa `vesuvius/` at `47111d1a` and at the head `ea48ce6b` of pull request #2401 (a draft by phippsrtyler, closed by the repository's time limit on 2026-11-29, not merged; continued as villa #2799) | MIT (villa root `LICENSE`, Copyright 2024 Vesuvius Challenge) | installed by `scripts/make_venvs.sh` from GitHub; not shipped |
 | hecate model code `hecate.py` | Hugging Face `scrollprize/hecate`, revision `9cb86e50` | MIT (Copyright 2026 Vesuvius Challenge) | downloaded by `scripts/get_inputs.py`, sha256 checked; the ink model architecture |
 | Python packages (numpy, scipy, torch, tifffile, zarr, ...) | PyPI, download.pytorch.org; exact versions and hashes in `env/requirements-*.txt` | each its own (BSD, MIT, Apache-2.0, ...) | installed by `scripts/make_venvs.sh`; not shipped |
 | base images in `build/` | `ubuntu:26.04`, `debian:trixie-20261005-slim` (by digest), Ubuntu / Debian snapshot archives | their distributions' licences | only used to build the VC3D tools |
@@ -48,7 +48,7 @@ chain was developed and tested on.
 - **villa / Volume Cartographer (VC3D)**: Vesuvius Challenge and EduceLab, for the tools above, the tifxyz format,
   and spiral fitting.
 - **Grand Prize format check** (`vesuvius.gp_submission`): phippsrtyler, villa pull request #2401 (a draft, closed by
-  its author on 2026-11-24, not merged).
+  the repository's time limit on 2026-11-29, not merged; continued as villa #2799).
 - **hecate**: the ink model of the Vesuvius Challenge (`scrollprize/hecate`), the base of our S checkpoint.
 - **CT scans, segment meshes, spiral dataset and umbilicus**: Vesuvius Challenge open data.
 

@@ -2,7 +2,8 @@
 
 gpchain takes the per-winding meshes of a fitted scroll surface and makes, with **0 human minutes**, the folder that
 the format check of villa pull request #2401 (`vesuvius.gp_submission check`; a draft pull request by phippsrtyler,
-closed by its author on 2026-11-24, not merged; not in villa, not an organiser tool) accepts: flattened mesh pieces
+closed by the repository's time limit on 2026-11-29, not merged, continued as villa #2799; not in villa, not an
+organiser tool) accepts: flattened mesh pieces
 (`column_NN.tifxyz`, which VC3D opens unchanged), a 16-layer CT render of each piece, an ink map per piece, and a
 record of every stage (inputs, outputs, sha256, decisions, human minutes).
 
@@ -123,18 +124,25 @@ PYTHONPATH=tools/snapmesh/src venvs/w2401/bin/python -m snapmesh.limit EXPORT.ti
 
 **The full snap is an input.** The measurements below made it with Erwin Nieuwlaar's `mesh/snap_meshes.py` (https://github.com/Nieuwlaar/pherc343-first-letters, commit `e8370f1`, MIT) with its defaults (`--max-off 15 --jump 6 --sigma 1 --level 0`) onto the scroll's m7 surface prediction from the public bucket. Another snap tool works if it keeps the grid and the scale of the input mesh.
 
-**How it differs from villa #2712.** The open draft villa pull request #2712 (`spiral-fitting/snap_to_surface.py`, not merged; head `76c847c7` on 2026-12-02) moves all windings of a fit onto the surface prediction together, with at most one winding per sheet; L1 does not snap and does not look at other windings: it limits a snap that already exists, one winding at a time, by a local triangle-flip check only.
+**Nearest work** (each read on 2026-12-11; numbers about these tools are their authors', in their pull requests and READMEs). villa pull request #2712 (https://github.com/ScrollPrize/villa/pull/2712; `spiral-fitting/snap_to_surface.py` by TAUIL-Abd-Elilah; a draft pull request, not merged (read 2026-12-11), head `76c847c7`) moves all windings of a finished fit onto the surface prediction together, with at most one winding per sheet. recto-field-snap (https://github.com/stephen-side/recto-field-snap by stephen-side) refines the windings of a finished fit onto the recto surface and the CT; its README section for villa (pull request #2842) was closed by its author on 2026-12-04, not merged. villa pull request #2620 (https://github.com/ScrollPrize/villa/pull/2620; `lasagna-offset-ct-snap` by nathanvendrell-cpu, merged into villa `main` on 2026-12-07) moves a Lasagna Offset fit onto the papyrus with the CT and withholds the vertices it cannot support. All three move the surface of a finished fit. L1 does not snap: it limits a snap that already exists, one winding at a time, by a local triangle-flip check only, and it does not look at other windings. villa pull request #2901 (https://github.com/ScrollPrize/villa/pull/2901; by ericnyt; not merged (read 2026-12-11), head `b088df15`) is a different step: inside the fit, it picks one whole winding number for each group of linked patches. It does not move a surface onto the CT, L1 does not change the winding, and I have not tested #2901.
 
 | number | baseline | data | kind | file |
 |---|---|---|---|---|
 | on-sheet coverage **0.644** [0.599, 0.686] with L1, paired gain **+0.129** [0.108, 0.149] | no snap: 0.515 [0.464, 0.561] | PHerc. 0211 (scan `20250821151803`, 9.362 µm), a spiral fit (villa `spiral-fitting`) by the author of this repository, all 130 windings in z 7300-9600; reference: one mesh of the 0211 First Letters winner's published submission folder (`PHerc0211-P737m01st3-grown`, an archived, superseded mesh), its 290 mm² inside z 7300-9600 (98 blocks); on its full 381 mm² (120 blocks) the gain is +0.098 [0.080, 0.117]. The full snap without L1 reached 0.739 [0.697, 0.778] (+0.224 [0.189, 0.261]) on the same 290 mm²; across the 130 windings it flipped 488 triangles. L1 keeps 57 % of the snap's gain and flips none | one read, pass (bar: lower end of the paired interval > 0) | `f822_f825_l1_coverage_0211.json` (`f825`) |
-| paired gain **+0.035** [0.020, 0.050]; L1 was run on the 4 windings under this reference (w033-036); the other 126 kept the input | no snap: 0.725 [0.703, 0.746] | same scroll and fit; reference: the winner's published v9 mesh (it holds the prize area), 784 mm², 225 blocks | first test, **inconclusive**: the gain passed, but none of 6 saved measures predicted where the full snap helps (best AUC 0.619 [0.571, 0.666], bar: lower end > 0.60), and the gain needed a second place | `f822_f825_l1_coverage_0211.json` (`f822`) |
+| paired gain **+0.035** [0.020, 0.050]; L1 was run on the 4 windings under this reference (w033-036); the other 126 kept the input | no snap: 0.725 [0.703, 0.746] | same scroll and fit; reference: the winner's published v9 mesh (it holds the prize area), 784 mm², 225 blocks | second try, **inconclusive** (the first, a plain half snap, flipped 2 of 36,636 triangles and failed before scoring; the fold limit of L1 came from that fail): the gain passed, but none of 6 saved measures predicted where the full snap helps (best AUC 0.619 [0.571, 0.666], bar: lower end > 0.60), and the gain needed a second place | `f822_f825_l1_coverage_0211.json` (`f822`) |
 | L1 from a fresh clone of this tree vs the source it was copied from: **9 of 9** output files byte-equal (sha256), both exit code 0; on this input L1 limited 0 of 2,761 nodes, so this one winding covers only the plain half-snap path (the next row covers the limiting path) | the same snap with one node moved by +0.01 voxel: 3 of 9 files differ (the comparison can see a change) | PHerc. Paris 4 `w011_spliced` of the example fit, snapped by `snap_meshes.py` onto the public m7 prediction of scan `20260411134726` | software check, not a quality measure | `l1_public_check_paris4_w011.json` |
 | the same check on all 120 windings of the example fit: **120 of 120** windings with 9 of 9 output files byte-equal and equal exit codes; L1 limited nodes in 1 winding (`w043_spliced`, 15 of 10,455 nodes; the half snap's 1 flipped triangle there → 0 after L1), refused 0 | the control of the row above (one setup, same comparison) | PHerc. Paris 4 `w010_spliced` to `w129_spliced` of the example fit, same snap tool, arguments and m7 prediction (3,713 of 3,730 needed chunks exist in the bucket; absent chunks read as empty, as in zarr) | software check, not a quality measure | `l1_public_check_paris4_120_windings.json` |
+| row score after L1: excess over windows without text rows **+0.045** [−0.133, +0.213]; **did not decide** (the interval includes 0). Pooled with 8 earlier target rows of two other areas of the same scroll: +0.088 [−0.070, +0.254], also not decided. An earlier read on those two areas gave +0.109 with no interval; this test was its confirmation and did not confirm it | 0 (no change beyond the windows without text rows) | same scroll and fit, windings w090 and w091 under the reference `PHerc0211-P737m01st3-grown`; 4 windows with text rows marked on that mesh by its author, 47 windows without text rows on other windings of the same fit; row score = the text-row power of the Studio ink model's map (by Priyank Aranke, release `studio-softloss-20261023`) in a 24 × 12 mm window of the flattened winding, same reader, chart and mask with and without L1 | one read; the direct test of "does L1 help reading"; it did not decide | `l1_row_score_0211_p737.json` |
 
 On-sheet coverage = the share of the reference mesh's area that lies within 2 voxels of the candidate mesh (cells without CT data count as misses; here all cells had CT data); intervals are 95 % bootstrap intervals over 2 mm blocks (2000 draws). Out of 130 windings in the first row, L1 refused 3 and they kept their input mesh; the full snap without L1 had 488 flipped triangles.
 
-**Not tested:** another scroll, whether each winding still lies on its own sheet (winding identity), crossings between windings, ink maps or letters after L1, and human minutes saved. No ink or reading claim is made for L1.
+The 0211 fit, its L1 outputs and the scoring code are not in this tree: anyone can repeat the tool from it, not yet the 0211 measurement.
+
+`results/l1_cross_section_0211.png`: raw CT of PHerc. 0211 (scan `20250821151803`, level 0, no filter), horizontal slice z 8384, with my exported windings w090 and w091 (orange, dashed, drawn on top), the same windings after L1 (blue) and the reference `PHerc0211-P737m01st3-grown` (yellow). The upper line is the next winding of my fit, not the reference sheet. Grey = no CT data. The coverage numbers are over all 130 windings, not this slice.
+
+**Not tested:** another scroll, whether each winding still lies on its own sheet (winding identity), crossings between windings, letters after L1, and human minutes saved. Ink after L1 was tested once, with the row score in the table, and the test did not decide. No ink or reading claim is made for L1.
+
+**Learned parts and their training data.** The only learned parts behind these numbers are not mine: the organisers' m7 surface prediction (the snap target), the Lasagna prediction (my 0211 fit uses its surface coordinates for the row-score maps) and the Studio ink model (the row score). The training scrolls of m7 and of the Lasagna prediction are not published, so I cannot say whether PHerc. 0211 is among them; Studio's list names no 0211; its author used labelled 0211 segments only to evaluate it. No part reads a scan finer than its volume.
 
 ## Known limits and named fails
 
@@ -150,11 +158,12 @@ On-sheet coverage = the share of the reference mesh's area that lies within 2 vo
 - **Legibility is not tested.** The chain makes ink maps; whether letters can be read on them is a separate question.
 - **The fit is an input.** It was made with villa `spiral-fitting` (`6bbe6e21`, no human winding input); the fit
   runs are not part of this tree.
+- **CT originals.** The CT step (`scripts/fetch_ct.py`) reads the uncompressed original `...-masked.zarr`. The organisers have said the uncompressed originals may be removed later, now that lossless copies exist; `fetch_ct.py` then stops with HTTP 404. Their lossless copy (`...-masked-fast-q1-c64-v0.3.2.vcd3d.zarr`) holds the same bytes (50 of 50 Paris 4 chunks checked), but this tree cannot read it yet.
 - **villa pins.** Two VC3D commits and the head of a closed, unmerged pull request (`VILLA.md`). Newer villa is not tested; the edge-band frame
   check depends on villa's half-cell no-data rim.
 - **The format check is not villa's.** `vesuvius.gp_submission` is code from a closed, unmerged community pull
-  request: villa #2401, a draft by phippsrtyler, closed by its author on 2026-11-24; not in villa, not an organiser
-  tool. `scripts/make_venvs.sh` fetches its head commit `ea48ce6b` by hash; GitHub may stop serving it. A pass means
+  request: villa #2401, a draft by phippsrtyler, closed by the repository's time limit on 2026-11-29, not merged,
+  continued as villa #2799; not in villa, not an organiser tool. `scripts/make_venvs.sh` fetches its head commit `ea48ce6b` by hash; GitHub may stop serving it. A pass means
   the folder meets that pull request's gates, nothing more.
 - **Float drift in one intermediate.** flatboi's OBJ texture coordinates differ between runs by ≤ about 1e-11 of
   their size; the meshes, renders and maps made from them were byte-equal in the tested windings.
@@ -162,8 +171,8 @@ On-sheet coverage = the share of the reference mesh's area that lies within 2 vo
 
 ## Hosting
 
-- Code: this repository, https://github.com/jo-tud/vesuvius-gpchain (2.5 MB; 0.8 MB of it the figure, 0.9 MB result
-  files).
+- Code: this repository, https://github.com/jo-tud/vesuvius-gpchain (3.2 MB; 1.4 MB of it the two figures, 0.9 MB
+  result files).
 - S checkpoint (523 MB, CC BY-NC 4.0): https://huggingface.co/jo-tud/hecate-onsheet. `get_inputs.py` checks its
   sha256 (`4b84fdf2f90cb369b254f04415d474bac8ab087a47022badd2d20fa32205b4f2`).
 - Fit meshes of the example (120 tifxyz folders, 32 MB; CC BY-NC 4.0): release asset of this repository,

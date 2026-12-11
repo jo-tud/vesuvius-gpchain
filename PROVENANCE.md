@@ -36,8 +36,11 @@ the stored F-626 run for every file the chain and the ink step use.
 | `results/f822_f825_l1_coverage_0211.json` | numbers copied from `experiments/2026-11-26-ves5454-no-fold-limiter/results.json` (F-822) and `experiments/2026-11-26-ves5478-p737-confirmation/results.json` (F-825) by `experiments/2026-12-02-ves5680-gpchain-l1/make_results_0211.py` | new (a subset, nothing recomputed) |
 | `results/l1_public_check_paris4_w011.json` | written by `experiments/2026-12-02-ves5680-gpchain-l1/run.py` (fresh clone of this tree, public input) | new |
 | `results/l1_public_check_paris4_120_windings.json` | written by `experiments/2026-12-02-ves5680-gpchain-l1/make_public_check.py` from that folder's `results_supplement_s1.json` (`supplement.py`: fresh clone of this tree, all 120 public windings) | new (numbers copied, no host paths) |
+| `results/l1_row_score_0211_p737.json` | numbers copied by a short script from the results file of the row-score measurement (not in this tree) | new (a subset, nothing recomputed, no host paths) |
+| `results/l1_cross_section_0211.png` | drawn by a short script from one raw CT slice of PHerc. 0211 (public bucket, scan `20250821151803`, level 0), my exported windings w090/w091, their L1 outputs and the reference `PHerc0211-P737m01st3-grown` (the script reads files that are not in this tree); no number is computed in it | new |
 | `figure.png`, `results/figure_w037_column_01.json` | made by `experiments/2026-11-13-ves4053-gpchain-fixes/make_figure.py` (the VES-3952 script plus a held-back mask near internal test pages: 5 vx from a page vertex or a 16-layer render slab within 3 vx (half a sheet thickness) of a page surface, dilated 3 px; 2.0 % of the piece; VES-4094, VES-4106) from the stored F-626 outputs (it reads our internal store, so it is not in this tree) | new |
 
 Comments and result files keep internal task and finding ids (`VES-…`, `F-…`); they name our records and hold no
 paths. The F-ids in the result file names: F-610 dev band, F-623 first held-out read (fail), F-626 held-out band,
-F-637 fresh-clone repeat, F-622 column finder (fail), F-822 L1 first test (inconclusive), F-825 L1 confirmation (pass).
+F-637 fresh-clone repeat, F-622 column finder (fail), F-822 L1 second try (inconclusive; the first try failed), F-825 L1 confirmation (pass).
+This update corrected the `kind` label of `f822` in `results/f822_f825_l1_coverage_0211.json`; no number in it changed.

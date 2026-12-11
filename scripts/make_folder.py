@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Chain outputs (one dir per winding) -> a Grand Prize submission folder -> the format check of villa PR #2401
-(a draft pull request, closed by its author on 2026-11-24, not merged; not in villa, not an organiser tool).
+(a draft pull request, closed by the repository's time limit on 2026-11-29, not merged; continued as villa #2799;
+not in villa, not an organiser tool).
 
 Every piece that has an S map becomes column_NN (windings in the given order, pieces by name):
 meshes/column_NN.tifxyz (the chain's flattened piece, copied unchanged) and images/column_NN.tif (the S map, uint8,
